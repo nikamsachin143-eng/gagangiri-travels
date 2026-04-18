@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Our Cars | Gagangiri Tours & Travels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{--saffron:#E8640A;--deep-saffron:#C4500A;--gold:#D4A017;--light-gold:#F5E6C0;--maroon:#7B1818;--cream:#FDF6EC;--dark:#1A0A00;--text:#3A2000;--muted:#7A5A30;--green-wa:#25D366;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+  .wa-float{position:fixed;bottom:24px;right:18px;z-index:9999;}
+  .wa-btn{width:60px;height:60px;background:var(--green-wa);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.4);animation:pulse-wa 2s infinite;}
+  .wa-btn svg{width:30px;height:30px;fill:white;}
+  @keyframes pulse-wa{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4);}50%{box-shadow:0 4px 32px rgba(37,211,102,0.7);}}
+  .topbar{background:var(--maroon);color:var(--light-gold);text-align:center;font-size:13px;padding:8px 16px;}
+  .topbar a{color:var(--gold);text-decoration:none;font-weight:700;}
+  nav{background:var(--dark);position:sticky;top:0;z-index:100;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:2px solid var(--saffron);}
+  .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .nav-logo{width:48px;height:48px;border-radius:10px;overflow:hidden;}
+  .nav-logo img{width:100%;height:100%;object-fit:cover;}
+  .nav-name strong{display:block;font-family:'Playfair Display',serif;font-size:17px;color:white;}
+  .nav-name span{font-size:10px;color:var(--gold);letter-spacing:1px;}
+  .nav-links{display:flex;gap:22px;}
+  .nav-links a{color:#ccc;text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s;}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold);}
+  .nav-cta{background:var(--saffron);color:white;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .hamburger span{width:24px;height:2px;background:white;border-radius:2px;display:block;}
+  .mobile-menu{display:none;flex-direction:column;background:var(--dark);padding:16px 20px;gap:14px;border-bottom:2px solid var(--saffron);}
+  .mobile-menu a{color:#ccc;text-decoration:none;font-size:15px;font-weight:500;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.08);}
+  .mobile-menu.open{display:flex;}
+  .page-header{background:linear-gradient(160deg,rgba(26,10,0,0.92) 0%,#3A1500 100%);padding:60px 24px;text-align:center;}
+  .page-header h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);color:white;margin-bottom:10px;}
+  .page-header p{color:rgba(255,255,255,0.7);font-size:15px;}
+  .breadcrumb{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-size:13px;}
+  .breadcrumb a{color:var(--gold);text-decoration:none;}
+  .breadcrumb span{color:rgba(255,255,255,0.4);}
+  .cars-section{padding:64px 24px;}
+  .container{max-width:1100px;margin:0 auto;}
+  .cars-stack{display:flex;flex-direction:column;gap:48px;}
+  .car-block{background:white;border-radius:24px;overflow:hidden;box-shadow:0 4px 28px rgba(0,0,0,0.08);display:grid;grid-template-columns:1fr 1fr;min-height:360px;}
+  .car-block.reverse{direction:rtl;}
+  .car-block.reverse .car-block-content{direction:ltr;}
+  .car-visual{display:flex;align-items:center;justify-content:center;font-size:120px;position:relative;overflow:hidden;}
+  .car-visual.dzire{background:linear-gradient(135deg,#FFF3E0,#FFE0B2);}
+  .car-visual.eco{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);}
+  .car-visual.ertiga{background:linear-gradient(135deg,#E3F2FD,#BBDEFB);}
+  .car-block-badge{position:absolute;top:20px;left:20px;padding:7px 16px;border-radius:20px;font-size:12px;font-weight:700;color:white;}
+  .badge-ms{background:var(--maroon);}
+  .badge-eco{background:#388E3C;}
+  .badge-big{background:#1565C0;}
+  .car-block-content{padding:40px;direction:ltr;}
+  .car-block-content h2{font-family:'Playfair Display',serif;font-size:1.9rem;margin-bottom:6px;}
+  .car-block-content .subtitle{color:var(--muted);font-size:14px;margin-bottom:24px;}
+  .car-feats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+  .car-feat{background:var(--light-gold);color:var(--maroon);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;}
+  .car-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;}
+  .spec-item{background:var(--cream);border-radius:10px;padding:12px;}
+  .spec-item .spec-label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px;}
+  .spec-item .spec-val{font-size:15px;font-weight:700;color:var(--dark);}
+  .car-price-box{background:linear-gradient(135deg,var(--dark),#3A1500);border-radius:14px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .car-price-box .price-info .from{font-size:11px;color:rgba(255,255,255,0.6);}
+  .car-price-box .price-info strong{font-size:1.6rem;color:var(--gold);font-family:'Playfair Display',serif;}
+  .car-price-box .price-info .note{font-size:11px;color:rgba(255,255,255,0.5);}
+  .btn-book-car{background:var(--green-wa);color:white;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:transform 0.2s;}
+  .btn-book-car:hover{transform:translateY(-2px);}
+  .sticker-section{padding:0 24px 64px;}
+  .sticker-card{background:var(--dark);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1100px;margin:0 auto;}
+  .sticker-img{height:320px;object-fit:cover;width:100%;}
+  .sticker-content{padding:40px;}
+  .sticker-content h3{font-family:'Playfair Display',serif;font-size:1.8rem;color:white;margin-bottom:12px;}
+  .sticker-content p{color:rgba(255,255,255,0.7);font-size:14px;line-height:1.7;margin-bottom:20px;}
+  .sticker-points{list-style:none;}
+  .sticker-points li{color:rgba(255,255,255,0.8);font-size:13px;padding:5px 0;display:flex;gap:8px;}
+  .sticker-points li::before{content:'✅';flex-shrink:0;}
+  footer{background:#0D0500;border-top:1px solid rgba(232,100,10,0.2);padding:36px 24px;text-align:center;}
+  .footer-logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px;}
+  .footer-logo img{width:50px;height:50px;border-radius:50%;object-fit:cover;}
+  .footer-logo strong{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);}
+  .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin:16px 0 20px;}
+  .footer-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;}
+  .footer-links a:hover{color:var(--gold);}
+  .footer-info{color:rgba(255,255,255,0.4);font-size:13px;line-height:1.7;}
+  @media(max-width:768px){.nav-links,.nav-cta{display:none;}.hamburger{display:flex;}.car-block{grid-template-columns:1fr;}.car-block.reverse{direction:ltr;}.car-visual{height:200px;}.sticker-card{grid-template-columns:1fr;}.sticker-img{height:200px;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">📞 <a href="tel:8898243327">8898243327</a> &nbsp;|&nbsp; 💬 <a href="https://wa.me/918291777067" target="_blank">8291777067</a></div>
+
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-logo"><img src="images/logo.jpg" alt="Logo"/></div>
+    <div class="nav-name"><strong>Gagangiri Tours</strong><span>& TRAVELS</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="packages.html">Packages</a><a href="cars.html" class="active">Our Cars</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </div>
+  <a href="https://wa.me/918291777067?text=Hello!%20I%20want%20to%20book%20a%20car%20for%20a%20tour." target="_blank" class="nav-cta">📲 Book Now</a>
+  <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a><a href="packages.html">📦 Packages</a><a href="cars.html">🚗 Our Cars</a><a href="about.html">👤 About</a><a href="contact.html">📞 Contact</a>
+  <a href="https://wa.me/918291777067" target="_blank" style="color:var(--green-wa);font-weight:700;">💬 WhatsApp</a>
+</div>
+
+<div class="page-header">
+  <h1>🚗 आमच्या गाड्या</h1>
+  <p>तुमच्या group size आणि budget नुसार योग्य गाडी निवडा. सर्व गाड्या AC, clean आणि comfortable!</p>
+  <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span style="color:white;">Our Cars</span></div>
+</div>
+
+<section class="cars-section">
+  <div class="container">
+    <div class="cars-stack">
+
+      <!-- DZIRE -->
+      <div class="car-block">
+        <div class="car-visual dzire">
+          🚗
+          <span class="car-block-badge badge-ms">⭐ Best Seller</span>
+        </div>
+        <div class="car-block-content">
+          <h2>Swift Dzire Tour S</h2>
+          <div class="subtitle">Compact Sedan — Ideal for Couples & Small Families | CNG + Petrol</div>
+          <div class="car-feats">
+            <span class="car-feat">4 Passengers</span>
+            <span class="car-feat">AC</span>
+            <span class="car-feat">CNG Fuel Efficient</span>
+            <span class="car-feat">Comfortable Seats</span>
+            <span class="car-feat">Large Boot Space</span>
+            <span class="car-feat">Music System</span>
+          </div>
+          <div class="car-specs">
+            <div class="spec-item"><div class="spec-label">Capacity</div><div class="spec-val">4 Persons</div></div>
+            <div class="spec-item"><div class="spec-label">Fuel Type</div><div class="spec-val">CNG / Petrol</div></div>
+            <div class="spec-item"><div class="spec-label">Best For</div><div class="spec-val">Family / Couple</div></div>
+            <div class="spec-item"><div class="spec-label">Luggage</div><div class="spec-val">3-4 Bags</div></div>
+          </div>
+          <div class="car-price-box">
+            <div class="price-info">
+              <div class="from">Starting from</div>
+              <strong>₹9,000</strong>
+              <div class="note">per tour / varies by destination</div>
+            </div>
+            <a href="https://wa.me/918291777067?text=Hello!%20I%20want%20to%20book%20Swift%20Dzire%20for%20a%20tour.%20Please%20share%20availability." target="_blank" class="btn-book-car">💬 Book Dzire</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ECO -->
+      <div class="car-block reverse">
+        <div class="car-visual eco">
+          🚙
+          <span class="car-block-badge badge-eco">🌿 Budget Pick</span>
+        </div>
+        <div class="car-block-content">
+          <h2>Wagon R Eco / CNG</h2>
+          <div class="subtitle">Budget Friendly — Best for Short Trips & Local Travel</div>
+          <div class="car-feats">
+            <span class="car-feat">4 Passengers</span>
+            <span class="car-feat">CNG Eco Car</span>
+            <span class="car-feat">Budget Friendly</span>
+            <span class="car-feat">City & Short Tour</span>
+            <span class="car-feat">AC</span>
+            <span class="car-feat">Hatchback</span>
+          </div>
+          <div class="car-specs">
+            <div class="spec-item"><div class="spec-label">Capacity</div><div class="spec-val">4 Persons</div></div>
+            <div class="spec-item"><div class="spec-label">Fuel Type</div><div class="spec-val">CNG</div></div>
+            <div class="spec-item"><div class="spec-label">Best For</div><div class="spec-val">Short Trips</div></div>
+            <div class="spec-item"><div class="spec-label">Luggage</div><div class="spec-val">2-3 Bags</div></div>
+          </div>
+          <div class="car-price-box">
+            <div class="price-info">
+              <div class="from">Starting from</div>
+              <strong>₹7,500</strong>
+              <div class="note">per tour / varies by destination</div>
+            </div>
+            <a href="https://wa.me/918291777067?text=Hello!%20I%20want%20to%20book%20Wagon%20R%20Eco%20for%20a%20tour.%20Please%20share%20availability." target="_blank" class="btn-book-car">💬 Book Eco</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ERTIGA -->
+      <div class="car-block">
+        <div class="car-visual ertiga">
+          🚐
+          <span class="car-block-badge badge-big">👨‍👩‍👧‍👦 Family MPV</span>
+        </div>
+        <div class="car-block-content">
+          <h2>Ertiga / Innova</h2>
+          <div class="subtitle">Premium MPV — Ideal for Large Families & Groups (6-7 Persons)</div>
+          <div class="car-feats">
+            <span class="car-feat">6-7 Passengers</span>
+            <span class="car-feat">Spacious Interior</span>
+            <span class="car-feat">AC</span>
+            <span class="car-feat">Long Drive Comfort</span>
+            <span class="car-feat">Large Boot</span>
+            <span class="car-feat">Premium Feel</span>
+          </div>
+          <div class="car-specs">
+            <div class="spec-item"><div class="spec-label">Capacity</div><div class="spec-val">6-7 Persons</div></div>
+            <div class="spec-item"><div class="spec-label">Fuel Type</div><div class="spec-val">Petrol / Diesel</div></div>
+            <div class="spec-item"><div class="spec-label">Best For</div><div class="spec-val">Large Family</div></div>
+            <div class="spec-item"><div class="spec-label">Luggage</div><div class="spec-val">5-6 Bags</div></div>
+          </div>
+          <div class="car-price-box">
+            <div class="price-info">
+              <div class="from">Starting from</div>
+              <strong>₹13,000</strong>
+              <div class="note">per tour / varies by destination</div>
+            </div>
+            <a href="https://wa.me/918291777067?text=Hello!%20I%20want%20to%20book%20Ertiga%20or%20Innova%20for%20a%20group%20tour.%20Please%20share%20availability." target="_blank" class="btn-book-car">💬 Book Ertiga</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CAR STICKER SECTION -->
+<div class="sticker-section">
+  <div class="sticker-card">
+    <img class="sticker-img" src="images/car-sticker.jpg" alt="Gagangiri Tours Dzire Car"/>
+    <div class="sticker-content">
+      <h3>आमची Dzire — आमचा अभिमान</h3>
+      <p>आमची Swift Dzire Tour S CNG — नवीन, clean आणि सुरक्षित. प्रत्येक प्रवासात तुमची काळजी आमची जबाबदारी.</p>
+      <ul class="sticker-points">
+        <li>Airport Pickup & Drop Service</li>
+        <li>Outstation Religious Tours</li>
+        <li>Local Car Rentals Mumbai</li>
+        <li>Night Tours Available</li>
+        <li>Navi Mumbai | Panvel | Konkan Coverage</li>
+      </ul>
+      <div style="margin-top:22px;">
+        <a href="https://wa.me/918291777067?text=Hello!%20Booking%20Open!%20I%20want%20to%20book%20Gagangiri%20Tours." target="_blank" class="btn-book-car" style="display:inline-flex;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          BOOKING OPEN — 8291777067
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo"><img src="images/logo.jpg" alt="Logo"/><strong>Gagangiri Tours & Travels</strong></div>
+  <div class="footer-links"><a href="index.html">Home</a><a href="packages.html">Packages</a><a href="cars.html">Cars</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+  <div class="footer-info">📍 Mumbai | Navi Mumbai | Virar &nbsp;|&nbsp; 📞 <a href="tel:8898243327" style="color:var(--gold);">8898243327</a><br/><span style="margin-top:8px;display:block;">© 2025 Gagangiri Tours & Travels.</span></div>
+</footer>
+
+<div class="wa-float">
+  <a href="https://wa.me/918291777067?text=Hello!%20I%20want%20to%20book%20a%20car%20for%20tour." class="wa-btn" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+<script>
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+</script>
+</body>
+</html>
